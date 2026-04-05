@@ -574,7 +574,7 @@
           <p class="hero-bio" data-t="hero.bio">PM avec une double compétence technique et produit. J'identifie les problèmes terrain, conçois des outils qui simplifient le travail des équipes, et mesure l'impact de chaque livraison.</p>
           <div class="hero-ctas">
             <a href="#projects" class="btn-primary"  data-t="hero.cta1">Voir mes projets →</a>
-            <a href="mailto:alsantospro@gmail.com" class="btn-secondary" data-t="hero.cta2">Me contacter</a>
+            <a href="/cdn-cgi/l/email-protection#31505d42505f455e4241435e71565c50585d1f525e5c" class="btn-secondary" data-t="hero.cta2">Me contacter</a>
 
           </div>
         </div>
@@ -666,6 +666,8 @@
     const T = {
       fr: {
         'nav.projects':     'Projets',
+        'nav.skills':       'Compétences',
+        'nav.cv':           'CV ↓',
         'nav.contact':      'Contact',
         'hero.label':       'Product Manager · Paris',
         'hero.subtitle':    'Product Manager',
@@ -695,6 +697,8 @@
       },
       en: {
         'nav.projects':     'Projects',
+        'nav.skills':       'Skills',
+        'nav.cv':           'CV ↓',
         'nav.contact':      'Contact',
         'hero.label':       'Product Manager · Paris',
         'hero.subtitle':    'Product Manager',
@@ -740,6 +744,7 @@
         },
         tasks: [
           { fr: "Conçu une maquette Figma interactive avant tout développement — pour aligner le développeur sur la vision dès le départ", en: "Designed an interactive Figma prototype before any development — to align the developer on the vision from day one" },
+          { fr: "Utilisé Claude Code pour transformer la maquette Figma en composants React : le code produit par l'IA servait directement de base au développeur, réduisant le temps d'intégration et les allers-retours", en: "Used Claude Code to turn the Figma mockup into React components: the AI-generated code served directly as a base for the developer, reducing integration time and back-and-forth" },
           { fr: "Livré une V1 : toutes les campagnes sur une page, avec budget, performances et rentabilité en temps réel — 90 % des besoins couverts", en: "Delivered a V1: all campaigns on one page, with budget, performance and profitability in real time — 90% of needs covered" },
           { fr: "Livré une V2 2-3 semaines après sur retours terrain : filtres et statuts pour trier et prioriser", en: "Delivered a V2 2-3 weeks later from field feedback: filters and statuses to sort and prioritize" },
         ],
@@ -749,6 +754,8 @@
         },
         tags: [
           { fr: 'Figma',          en: 'Figma'              },
+          { fr: 'Claude Code',    en: 'Claude Code'        },
+          { fr: 'React',          en: 'React'              },
           { fr: 'Gestion backlog',en: 'Backlog management' },
           { fr: 'User stories',   en: 'User stories'       },
           { fr: 'Outil interne',  en: 'Internal tool'      },
@@ -769,8 +776,8 @@
           en: "Checking that an ad displayed correctly on a partner media site (Le Figaro, L'Équipe…) required purchasing real ad inventory — several times a day, for every campaign.",
         },
         tasks: [
-          { fr: "Analysé comment les espaces publicitaires étaient déclarés techniquement sur les médias partenaires", en: "Analyzed how ad slots were technically declared on partner media sites" },
-          { fr: "Développé seul l'extension : l'utilisateur saisit l'URL du visuel, l'extension détecte le bon format sur la page et injecte la publicité — sans achat d'espace", en: "Single-handedly built the extension: user inputs the creative URL, the extension detects the right format on the page and injects the ad — no inventory purchase" },
+          { fr: "Analysé comment les espaces publicitaires étaient déclarés techniquement sur les médias partenaires — compilé les patterns de détection avant de développer quoi que ce soit", en: "Analyzed and compiled how ad slots were technically declared across partner media sites — mapped detection patterns before writing a single line of code" },
+          { fr: "Développé l'extension via ChatGPT en lui fournissant les conditions de détection et de remplacement identifiées : l'IA a produit le code JavaScript, que j'ai itéré et ajusté jusqu'à un comportement fiable", en: "Built the extension with ChatGPT by feeding it the detection and replacement conditions identified: the AI produced the JavaScript code, which I iterated and refined until it behaved reliably" },
           { fr: "Déployé en production, modifié selon les retours — repris et amélioré en interne", en: "Deployed to production, modified based on feedback — later adopted and improved internally" },
         ],
         impact: {
@@ -780,6 +787,7 @@
         tags: [
           { fr: 'JavaScript',       en: 'JavaScript'      },
           { fr: 'Chrome Extension', en: 'Chrome Extension' },
+          { fr: 'ChatGPT',          en: 'ChatGPT'          },
           { fr: 'Discovery terrain',en: 'Field discovery'  },
           { fr: 'Outil interne',    en: 'Internal tool'   },
         ],
@@ -1286,18 +1294,18 @@
         mobileMenu.classList.remove('open');
       });
     });
-    // Hide hamburger on desktop
+    // Hide hamburger on desktop via resize
     function checkHamburger() {
-      if (window.innerWidth > 768) {
-        mobileMenu.classList.remove('open');
+      if (window.innerWidth >= 768) {
         hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
       }
     }
     window.addEventListener('resize', checkHamburger);
 
+    // ── Init ──────────────────────────────────────────────────────────────────
     applyLang();
-    observe();
+
   </script>
 </body>
 </html>
-
