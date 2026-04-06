@@ -906,7 +906,8 @@
     ];
 
     // ── Lang ──────────────────────────────────────────────────────────────────
-    let lang = 'fr';
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+let lang = (urlLang === 'en') ? 'en' : 'fr';
     const langBtn = document.getElementById('lang-btn');
 
     function applyLang() {
@@ -922,8 +923,10 @@
       });
       renderProjects();
       renderSkills();
-      renderApproach();
-    }
+renderApproach();                          
+      const cvFile = lang === 'fr' ? 'CV_Alexandre_Santos.pdf' : 'CV_Alexandre_Santos_EN.pdf';
+      document.querySelectorAll('a[download]').forEach(a => a.href = cvFile);
+    }                                            
 
     langBtn.addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; applyLang(); });
 
